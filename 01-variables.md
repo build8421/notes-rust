@@ -45,6 +45,7 @@ fn greet(name: &str) {
 
 - **A variable must have a value before you use it** — Reading a variable that has no value gives a compiler **error**.
 - **Unused variables only give a warning** — If a variable has no value and you never use it, Rust only warns you (prefix it with `_`, like `_y`, to hide the warning).
+- **Use `mut` to mark a variable as mutable** — Variables can't change by default. Add `mut` after `let` when you need to update the value later.
 
 ### Practice: Fix uninitialized variable
 
@@ -68,6 +69,32 @@ fn main() {
     let _y: i32;    // Prefix `_` to silence the unused warning
 
     assert_eq!(x, 5);
+    println!("Success!");
+}
+```
+
+### Practice: Make a variable mutable
+
+Fill the blanks:
+
+```rust
+fn main() {
+    let __ __ = 1;
+    __ += 2;
+
+    assert_eq!(x, 3);
+    println!("Success!");
+}
+```
+
+Fix (mark `x` as `mut` so it can change):
+
+```rust
+fn main() {
+    let mut x: i32 = 1;
+    x = x + 2; // 3
+
+    assert_eq!(x, 3);
     println!("Success!");
 }
 ```
