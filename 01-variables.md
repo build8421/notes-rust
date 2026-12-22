@@ -162,3 +162,48 @@ fn define_x() {
     println!("{}, world", x);
 }
 ```
+
+---
+
+## Shadowing
+
+- **You can reuse the same variable name with a new `let`** — The new variable hides ("shadows") the old one.
+- **Inner shadowing stays inside its block** — Once the `{ ... }` block ends, the outer variable comes back with its old value.
+
+### Practice: Track shadowed values across scopes
+
+Broken code (`assert_eq!` checks the wrong values):
+
+```rust
+// Only modify `assert_eq!` to make `println!` print `42`
+fn main() {
+    let x: i32 = 5;
+    {
+        let x = 12;
+        assert_eq!(x, 5);  // Wrong: inner `x` is 12 here
+    }
+
+    assert_eq!(x, 12);     // Wrong: inner block ended, so `x` is 5 again
+
+    let x = 42;
+    println!("{}", x);
+}
+```
+
+Fix (check `12` inside the block, `5` after the block, then shadow with `42`):
+
+```rust
+fn main() {
+    let x: i32 = 5;
+
+    {
+        let x = 12;
+        assert_eq!(x, 12);
+    }
+
+    assert_eq!(x, 5);
+
+    let x: i32 = 42;
+    println!("{}", x); // Prints "42"
+}
+```
