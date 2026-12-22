@@ -1,0 +1,73 @@
+# 01 Variables
+
+## Core Concepts
+
+- **Assigned using `let` keyword** — Make variables with `let`. They can't change by default (add `mut` if you want to change the value later).
+- **Print to standard output by `print!()` or `println!()`** — Both print text to the screen (`!` means macro). `println!()` adds a new line at the end; `print!()` does not.
+- **Scope of a variable is defined by the block of code in which it is declared** — A variable only exists inside the `{ ... }` block where you created it.
+- **Function is a named block of code that is reusable** — Write a block once with `fn` and call it by name whenever you need it.
+- **Shadowing allows a variable to be re-declared in the same scope with the same name** — Use `let` again with the same name to replace the old variable (you can even change its type, unlike `mut`).
+
+```rust
+fn main() {
+    // `let` is fixed by default; `mut` lets you change it
+    let x = 5;
+    let mut count = 1;
+    count += 1;
+
+    // `print!()` stays on the same line; `println!()` adds a new line
+    print!("count = {count}, ");
+    println!("x = {x}");
+
+    // Scope: `inner` only exists inside `{ ... }`
+    {
+        let inner = 10;
+        println!("inside block: {inner}");
+    }
+
+    // Shadowing: re-declare `x` in the same scope (can change type too)
+    let x = x + 1;      // 6
+    let x = "shadowed"; // &str
+    println!("shadowed x = {x}");
+
+    // Call a reusable function
+    greet("Rust");
+}
+
+fn greet(name: &str) {
+    println!("Hello, {name}!");
+}
+```
+
+---
+
+## Binding and Mutability
+
+- **A variable must have a value before you use it** — Reading a variable that has no value gives a compiler **error**.
+- **Unused variables only give a warning** — If a variable has no value and you never use it, Rust only warns you (prefix it with `_`, like `_y`, to hide the warning).
+
+### Practice: Fix uninitialized variable
+
+Broken code:
+
+```rust
+fn main() {
+    let x: i32; // No value, but used -> ERROR
+    let y: i32; // No value, and unused -> Warning only
+
+    assert_eq!(x, 5);
+    println!("Success!");
+}
+```
+
+Fix (`x` needs a value before `assert_eq!`):
+
+```rust
+fn main() {
+    let x: i32 = 5; // Give `x` a value so it works
+    let _y: i32;    // Prefix `_` to silence the unused warning
+
+    assert_eq!(x, 5);
+    println!("Success!");
+}
+```
