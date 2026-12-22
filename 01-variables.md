@@ -98,3 +98,39 @@ fn main() {
     println!("Success!");
 }
 ```
+
+---
+
+## Scope
+
+- **A scope is the range in your program where a variable is valid** — Inner blocks (`{ ... }`) can see variables from outer blocks, but outer code cannot use variables made inside an inner block.
+
+### Practice: Fix out-of-scope variable
+
+Broken code (`y` only lives inside `{ ... }`):
+
+```rust
+fn main() {
+    let x: i32 = 10;
+    {
+        let y: i32 = 5;
+        println!("The value of x is {} and value of y is {}", x, y);
+    }
+    println!("The value of x is {} and value of y is {}", x, y); // ERROR: `y` not in scope
+}
+```
+
+Fix (move `y` to the outer scope so both `println!` lines can use it):
+
+```rust
+fn main() {
+    let x: i32 = 10;
+    let y: i32 = 5;
+
+    {
+        println!("The value of x is {} and value of y is {}", x, y);
+    }
+
+    println!("The value of x is {} and value of y is {}", x, y);
+}
+```
