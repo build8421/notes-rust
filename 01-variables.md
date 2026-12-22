@@ -134,3 +134,31 @@ fn main() {
     println!("The value of x is {} and value of y is {}", x, y);
 }
 ```
+
+### Practice: Variable inside another function (`define_x`)
+
+Broken code (`x` lives inside `define_x`, so `main` cannot see it):
+
+```rust
+fn main() {
+    println!("{}, world", x); // ERROR: `x` is not in `main`'s scope
+}
+
+fn define_x() {
+    let x = "hello";
+}
+```
+
+Fix (print inside `define_x` where `x` lives, and call `define_x()` from `main`):
+
+```rust
+fn main() {
+    define_x();
+}
+
+fn define_x() {
+    let x: &str = "hello";
+
+    println!("{}, world", x);
+}
+```
