@@ -169,6 +169,7 @@ fn define_x() {
 
 - **You can reuse the same variable name with a new `let`** — The new variable hides ("shadows") the old one.
 - **Inner shadowing stays inside its block** — Once the `{ ... }` block ends, the outer variable comes back with its old value.
+- **Shadowing makes a fresh variable** — It is immutable again unless you add `mut`, and it can have a completely different type (like `i32` -> `&str`).
 
 ### Practice: Track shadowed values across scopes
 
@@ -205,5 +206,44 @@ fn main() {
 
     let x: i32 = 42;
     println!("{}", x); // Prints "42"
+}
+```
+
+### Practice: Shadowing + mutability + changing types
+
+Broken code (`let x = x;` makes `x` immutable again, so `x += 3;` fails):
+
+```rust
+// Remove a line in the code to make it compile
+fn main() {
+    let mut x: i32 = 1;
+    x = 7;
+    // Shadowing and re-binding
+    let x = x;
+    x += 3; // ERROR: `x` is not mutable anymore
+
+    let y = 4;
+    // Shadowing
+    let y = "I can also be bound to text!";
+
+    println!("Success!");
+}
+```
+
+Fix (either remove `let x = x;`, or add `mut` like shown here):
+
+```rust
+fn main() {
+    let mut x: i32 = 1;
+    x = 7; // x = 7
+    // Shadowing and re-binding
+    let mut x = x; // 7 (add `mut` so it can change again)
+    x = x + 3;
+
+    let y: i32 = 4;
+    // Shadowing can change the type too (`i32` -> `&str`)
+    let y: &str = "I can also be bound to text!";
+
+    println!("Success!");
 }
 ```
