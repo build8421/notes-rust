@@ -247,3 +247,37 @@ fn main() {
     println!("Success!");
 }
 ```
+
+---
+
+## Unused Variables
+
+- **Rust warns when a variable is never used** — Your code still compiles and runs, but the compiler shows a warning (`#[warn(unused_variables)]` is on by default).
+- **Two ways to silence the warning** — Put `_` in front of the name (like `_x`) for one variable, or add `#[allow(unused_variables)]` above the function.
+
+### Practice: Silence an unused variable warning
+
+Broken code (shows a warning; don't delete `let x = 1`):
+
+```rust
+fn main() {
+    let x = 1; // Warning: unused variable: `x`
+}
+```
+
+Fix 1 (prefix the variable name with `_`):
+
+```rust
+fn main() {
+    let _x = 1;
+}
+```
+
+Fix 2 (allow unused variables for the whole function):
+
+```rust
+#[allow(unused_variables)]
+fn main() {
+    let x = 1;
+}
+```
