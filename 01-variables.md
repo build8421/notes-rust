@@ -281,3 +281,75 @@ fn main() {
     let x = 1;
 }
 ```
+
+---
+
+## Destructuring
+
+- **Split a tuple into separate variables with `let`** — Write a matching pattern like `let (x, y) = (1, 2);` to unpack each value into its own variable.
+- **Add `mut` per variable in the pattern** — Inside `(mut x, y)`, only `x` can change while `y` stays fixed.
+
+### Practice: Destructure a tuple and mutate one variable
+
+Broken code (`x` is immutable by default, so `x += 2;` fails):
+
+```rust
+fn main() {
+    let (x, y) = (1, 2);
+    x += 2; // ERROR: `x` is immutable
+
+    assert_eq!(x, 3);
+    assert_eq!(y, 2);
+
+    println!("Success!");
+}
+```
+
+Fix (mark `x` as `mut` inside the tuple pattern):
+
+```rust
+fn main() {
+    let (mut x, y) = (1, 2);
+    x += 2;
+
+    assert_eq!(x, 3);
+    assert_eq!(y, 2);
+
+    println!("Success!");
+}
+```
+
+---
+
+## Destructuring Assignments
+
+- **Use patterns on the left side of `=` (Rust 1.59+)** — You can unpack tuples, slices/arrays, and structs into already-declared variables without `let`.
+- **Use `..` to skip values you don't need** — `(x, ..)` grabs only the first value; `[.., y]` grabs only the last value.
+
+### Practice: Assign into declared variables with patterns
+
+Fill the blanks:
+
+```rust
+fn main() {
+    let (x, y);
+    (x,..) = (3, 4);
+    [.., y] = [1, 2];
+    assert_eq!([x,y], __);
+
+    println!("Success!");
+}
+```
+
+Fix (`x` gets `3` from `(3, 4)` and `y` gets `2` from `[1, 2]`):
+
+```rust
+fn main() {
+    let (x, y);
+    (x,..) = (3, 4);
+    [.., y] = [1, 2];
+    assert_eq!([x,y], [3,2]);
+
+    println!("Success!");
+}
+```
