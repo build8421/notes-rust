@@ -579,3 +579,70 @@ fn main() {
     println!("0x80 >> 2 is 0x{:x}", 0x80u32 >> 2);           // 0x20
 }
 ```
+
+---
+
+## Boolean Logic
+
+- Works with `true` or `false` (or `1` and `0`).
+- Three basic operations: **AND** (`&&`), **OR** (`||`), **NOT** (`!`):
+  - **AND**: `true` only if **both** inputs are `true`.
+  - **OR**: `true` if **at least one** input is `true`.
+  - **NOT**: flips the value (`!false` → `true`, `!true` → `false`).
+
+| `A` | `B` | AND (`&&`) | OR (`\|\|`) |
+| --- | --- | --- | --- |
+| `false` | `false` | `false` | `false` |
+| `false` | `true` | `false` | `true` |
+| `true` | `false` | `false` | `true` |
+| `true` | `true` | `true` | `true` |
+
+---
+
+## Bitwise Operations
+
+- Work on **each individual bit** (`0` or `1`) of a binary number one bit at a time: **AND (`&`)**, **OR (`|`)**, **XOR (`^`)**, and **bit shifting (`<<`, `>>`)**.
+- **AND (`&`)**: `1` only when **both** bits are `1`.
+- **OR (`|`)**: `1` when **at least one** bit is `1` (`0` only when both are `0`).
+- **XOR (`^`)** (*exclusive OR*): `1` when bits are **different**, `0` when they are the **same**.
+
+| `A` | `B` | AND (`&`) | OR (`\|`) | XOR (`^`) |
+| --- | --- | --- | --- | --- |
+| `0` | `0` | `0` | `0` | `0` |
+| `0` | `1` | `0` | `1` | `1` |
+| `1` | `0` | `0` | `1` | `1` |
+| `1` | `1` | `1` | `1` | `0` |
+
+### Full Adder
+
+- Logic gates combine into a **full adder** circuit: it takes two bits (`A`, `B`) plus a carry-in (`C_in`) and outputs a sum (`S`) and carry-out (`C_out`). This is how CPUs add binary numbers in hardware (the slide shows this built from 9 NAND gates).
+
+```mermaid
+flowchart LR
+    A(["A"]) --> X1["XOR (A ^ B)"]
+    B(["B"]) --> X1
+    A --> A1["AND (A & B)"]
+    B --> A1
+
+    X1 --> X2["XOR"]
+    Cin(["C_in"]) --> X2
+    X2 --> S(["S (Sum)"])
+
+    X1 --> A2["AND"]
+    Cin --> A2
+
+    A2 --> O1["OR"]
+    A1 --> O1
+    O1 --> Cout(["C_out (Carry)"])
+```
+
+| `A` | `B` | `C_in` | `S` (Sum) | `C_out` (Carry) |
+| --- | --- | --- | --- | --- |
+| `0` | `0` | `0` | `0` | `0` |
+| `0` | `0` | `1` | `1` | `0` |
+| `0` | `1` | `0` | `1` | `0` |
+| `0` | `1` | `1` | `0` | `1` |
+| `1` | `0` | `0` | `1` | `0` |
+| `1` | `0` | `1` | `0` | `1` |
+| `1` | `1` | `0` | `0` | `1` |
+| `1` | `1` | `1` | `1` | `1` |
