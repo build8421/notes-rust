@@ -118,3 +118,20 @@ fn main() {
     println!("Success!");
 }
 ```
+
+### Practice: Return an expression from a function
+
+- Inside `sum(...) -> i32`, the last line `x + y` has **no `;`** so it returns `i32` (`3`). Adding `;` (`x + y;`) turns it into a statement returning `()`, causing a type mismatch error.
+
+```rust
+fn main() {
+    let s = sum(1 , 2);
+    assert_eq!(s, 3);
+
+    println!("Success!");
+}
+
+fn sum(x: i32, y: i32) -> i32 {
+    x + y // No `;` -> returns `x + y` (3)
+}
+```
