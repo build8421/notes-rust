@@ -434,3 +434,47 @@ fn main() {
     println!("Success!");
 }
 ```
+
+---
+
+## Range
+
+- **`a..b` (excludes `b`)** — Loops from `a` up to, but not including, `b` (e.g., `-3..2` is `-3, -2, -1, 0, 1`).
+- **`a..=b` (includes `b`)** — Loops from `a` all the way through `b` (e.g., `'a'..='z'` includes `'z'`).
+- **`c as u8`** — Converts a `char` into its ASCII number (`'a'` is `97`, `'z'` is `122`).
+
+### Practice: Sum a range and print ASCII numbers
+
+Broken code (wrong `sum` check, and prints letters instead of `97`..`122`):
+
+```rust
+fn main() {
+    let mut sum = 0;
+    for i in -3..2 {
+        sum += i
+    }
+
+    assert!(sum == -3); // ERROR: -3 + -2 + -1 + 0 + 1 = -5
+
+    for c in 'a'..='z' {
+        println!("{}",c); // Prints 'a'..'z', not 97..122
+    }
+}
+```
+
+Fix (change `-3` to `-5`, and cast `c as u8`):
+
+```rust
+fn main() {
+    let mut sum = 0;
+    for i in -3..2 {
+        sum += i
+    }
+
+    assert!(sum == -5);
+
+    for c in 'a'..='z' {
+        print!("{} ",c as u8); // Prints 97 98 ... 122
+    }
+}
+```
