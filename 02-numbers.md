@@ -291,3 +291,36 @@ fn main() {
     println!("Success!");
 }
 ```
+
+---
+
+## Integer Overflow & `checked_add`
+
+- **Overflow** happens when a result is too big for its integer type (like `251 + 8 = 259` in `u8`, whose max is `255`).
+- **`checked_add(a, b)`** adds two numbers safely and returns an `Option`:
+  - `Some(result)` if the sum fits in that type (e.g., `i16::checked_add(251, 8)` → `Some(259)`).
+  - `None` if it overflows (e.g., `u8::checked_add(251, 8)` → `None`).
+- **`.unwrap()`** gets the number out of `Some(value)`—and crashes (**panics**) if it gets `None`.
+
+### Practice: Fix integer overflow errors
+
+Broken code (`251 + 8 = 259` overflows `u8`, and `251` doesn't even fit in `i8`):
+
+```rust
+// Fix errors and panics to make it work
+fn main() {
+    let v1 = 251_u8 + 8;                    // ERROR/panic: max for u8 is 255
+    let v2 = i8::checked_add(251, 8).unwrap(); // ERROR: max for i8 is 127
+    println!("{},{}",v1,v2);
+}
+```
+
+Fix (switch to bigger types `u16` and `i16` so `259` fits):
+
+```rust
+fn main() {
+    let v1: u16 = 251_u16 + 8;
+    let v2: i16 = i16::checked_add(251, 8).unwrap();
+    println!("{},{}",v1,v2); // Prints "259,259"
+}
+```
