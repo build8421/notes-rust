@@ -199,3 +199,35 @@ fn main() {
     println!("Success!");
 }
 ```
+
+---
+
+## Type Suffixes & Casting (`as`)
+
+- **What `38_u8` means**: It is the number `38` with its type (`u8`) attached directly to the number.
+  - Normally `38` defaults to `i32`, so `38_u8` tells Rust right away that this number is a `u8`.
+  - The `_` is just for readability (Visual Separator) (`38u8` means the exact same thing; `_` also works inside big numbers like `1_000`).
+- **Convert types with `as`**: Rust doesn't auto-convert `u8` into `u16` (`let v: u16 = 38_u8;` gives a type mismatch error). Use `as` to cast it explicitly (`38_u8 as u16`).
+- **The number must still fit its suffix type**: `256_u8 as u16` fails (`error: literal out of range for u8`), because `u8` only fits `0..=255`—even though `256` fits in `u16`.
+
+### Practice: Cast a `u8` number to `u16`
+
+Fill the blanks:
+
+```rust
+fn main() {
+    let v: u16 = 38_u8 as __;
+
+    println!("Success!");
+}
+```
+
+Fix (cast `38_u8` to `u16` using `as u16`):
+
+```rust
+fn main() {
+    let v: u16 = 38_u8 as u16;
+
+    println!("Success!");
+}
+```
