@@ -324,3 +324,42 @@ fn main() {
     println!("{},{}",v1,v2); // Prints "259,259"
 }
 ```
+
+---
+
+## Different Number Systems
+
+- **Same type underneath** — `10` (decimal), `0xA` (hex), `0o12` (octal), and `0b1010` (binary) are all the exact same integer (`i32` by default), just written differently—so you can add or compare them freely.
+- **`_` is only a visual separator** — `1_024` is `1024`, and `0b1111_1111` is `0b11111111`.
+
+| System | Prefix | Example | Decimal Value |
+| --- | --- | --- | --- |
+| Decimal (base 10) | *(none)* | `1_024` | `1024` |
+| Hex (base 16) | `0x` | `0xff` | `255` |
+| Octal (base 8) | `0o` | `0o77` | `63` |
+| Binary (base 2) | `0b` | `0b1111_1111` | `255` |
+
+### Practice: Add numbers written in different bases
+
+Broken code (`1579` is the wrong sum):
+
+```rust
+// Modify `assert!` to make it work
+fn main() {
+    let v = 1_024 + 0xff + 0o77 + 0b1111_1111;
+    assert!(v == 1579);
+
+    println!("Success!");
+}
+```
+
+Fix (`1024 + 255 + 63 + 255 = 1597`):
+
+```rust
+fn main() {
+    let v = 1_024 + 0xff + 0o77 + 0b1111_1111; // 1024 + 255 + 63 + 255
+    assert!(v == 1597);
+
+    println!("Success!");
+}
+```
