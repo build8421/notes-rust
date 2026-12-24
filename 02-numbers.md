@@ -507,3 +507,75 @@ fn main() {
     println!("Success!");
 }
 ```
+
+---
+
+## Computations
+
+- **Signed vs. unsigned subtraction**: Unsigned types (`u8`) can't hold negative numbers—`1u8 - 2` fails, while `1i8 - 2 == -1` works.
+- **Float division precision**: `9.6 / 3.2 == 3.0` fails in `f64` (gives `2.9999999999999996`), so use `f32` (`9.6f32 / 3.2f32 == 3.0f32`).
+- **Bitwise & format specifiers**:
+  - `&` (AND), `|` (OR), `^` (XOR), `<<` (left shift), `>>` (right shift)
+  - `{:04b}` prints 4-bit binary (`0001`, `0111`, `0110`), `{:x}` prints hex (`0x20`)
+
+### Practice: Math, boolean logic, and bitwise ops
+
+Fill the blanks and fix the errors:
+
+```rust
+fn main() {
+    // Integer addition
+    assert!(1u32 + 2 == __);
+
+    // Integer subtraction
+    assert!(1i32 - 2 == __);
+    assert!(1u8 - 2 == -1); // ERROR: u8 can't be negative
+
+    assert!(3 * 50 == __);
+
+    assert!(9.6 / 3.2 == 3.0); // ERROR in f64
+
+    assert!(24 % 5 == __);
+    // Short-circuiting boolean logic
+    assert!(true && false == __);
+    assert!(true || false == __);
+    assert!(!true == __);
+
+    // Bitwise operations
+    println!("0011 AND 0101 is {:04b}", 0b0011u32 & 0b0101);
+    println!("0011 OR 0101 is {:04b}", 0b0011u32 | 0b0101);
+    println!("0011 XOR 0101 is {:04b}", 0b0011u32 ^ 0b0101);
+    println!("1 << 5 is {}", 1u32 << 5);
+    println!("0x80 >> 2 is 0x{:x}", 0x80u32 >> 2);
+}
+```
+
+Fix (use `1i8` for negative result, `f32` for exact float division, and fill the values):
+
+```rust
+fn main() {
+    // Integer addition
+    assert!(1u32 + 2 == 3);
+
+    // Integer subtraction
+    assert!(1i32 - 2 == -1);
+    assert!(1i8 - 2 == -1);
+
+    assert!(3 * 50 == 150);
+
+    assert!(9.6f32 / 3.2f32 == 3.0f32);
+
+    assert!(24 % 5 == 4);
+    // Short-circuiting boolean logic
+    assert!(true && false == false);
+    assert!(true || false == true);
+    assert!(!true == false);
+
+    // Bitwise operations
+    println!("0011 AND 0101 is {:04b}", 0b0011u32 & 0b0101); // 0001
+    println!("0011 OR 0101 is {:04b}", 0b0011u32 | 0b0101);  // 0111
+    println!("0011 XOR 0101 is {:04b}", 0b0011u32 ^ 0b0101); // 0110
+    println!("1 << 5 is {}", 1u32 << 5);                     // 32
+    println!("0x80 >> 2 is 0x{:x}", 0x80u32 >> 2);           // 0x20
+}
+```
