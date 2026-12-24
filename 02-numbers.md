@@ -613,6 +613,25 @@ fn main() {
 | `1` | `0` | `0` | `1` | `1` |
 | `1` | `1` | `1` | `1` | `0` |
 
+### Bitwise Shifting (`<<` and `>>`)
+
+- **Left shift (`<<`)** — Slides all bits left (fills empty right spots with `0`). Each step multiplies by `2`.
+  - `1 << 5` → `00000001` shifted left 5 times → `00100000` = **`32`** (`1 * 2^5`)
+- **Right shift (`>>`)** — Slides all bits right (fills empty left spots with `0` for unsigned numbers). Each step divides by `2`.
+  - `0x80 >> 2` (`128 >> 2`) → `10000000` shifted right 2 times → `00100000` = **`0x20` (`32`)** (`128 / 2^2`)
+
+```text
+Left shift (1 << 5):
+  0 0 0 0 0 0 0 1   (1)
+  <-- 5 steps ---
+  0 0 1 0 0 0 0 0   (32)
+
+Right shift (0x80 >> 2):
+  1 0 0 0 0 0 0 0   (128 / 0x80)
+  -- 2 steps -->
+  0 0 1 0 0 0 0 0   (32 / 0x20)
+```
+
 ### Full Adder
 
 - Logic gates combine into a **full adder** circuit: it takes two bits (`A`, `B`) plus a carry-in (`C_in`) and outputs a sum (`S`) and carry-out (`C_out`). This is how CPUs add binary numbers in hardware (the slide shows this built from 9 NAND gates).
