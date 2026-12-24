@@ -478,3 +478,32 @@ fn main() {
     }
 }
 ```
+
+### Practice: `Range` vs `RangeInclusive`
+
+- `1..5` is shorthand for `std::ops::Range { start: 1, end: 5 }` (excludes `5`).
+- `1..=5` is shorthand for `std::ops::RangeInclusive::new(1, 5)` (includes `5`).
+
+Fill the blanks:
+
+```rust
+use std::ops::{Range, RangeInclusive};
+fn main() {
+    assert_eq!((1..__), Range{ start: 1, end: 5 });
+    assert_eq!((1..__), RangeInclusive::new(1, 5));
+
+    println!("Success!");
+}
+```
+
+Fix (use `1..5` for `Range` and `1..=5` for `RangeInclusive`):
+
+```rust
+use std::ops::{Range, RangeInclusive};
+fn main() {
+    assert_eq!((1..5), Range{ start: 1, end: 5 });
+    assert_eq!((1..=5), RangeInclusive::new(1, 5));
+
+    println!("Success!");
+}
+```
