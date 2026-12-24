@@ -120,6 +120,30 @@ Exact `MIN` and `MAX` values for Rust's fixed-size integer types (also available
 | `u64` | `0` | `18446744073709551615` |
 | `u128` | `0` | `340282366920938463463374607431768211455` |
 
+### Practice: Check max values of `i8` and `u8`
+
+Fill the blanks:
+
+```rust
+fn main() {
+    assert_eq!(i8::MAX, __);
+    assert_eq!(u8::MAX, __);
+
+    println!("Success!");
+}
+```
+
+Fix (`i8` max is `127`, `u8` max is `255`):
+
+```rust
+fn main() {
+    assert_eq!(i8::MAX, 127);
+    assert_eq!(u8::MAX, 255);
+
+    println!("Success!");
+}
+```
+
 ---
 
 ## `usize` & `isize`
@@ -199,6 +223,42 @@ fn main() {
     println!("Success!");
 }
 ```
+
+### Practice: Check a variable's type (`type_of`)
+
+Broken code (`x` defaults to `i32`, so `type_of(&x)` returns `"i32"` instead of `"u32"`):
+
+```rust
+// Modify `assert_eq!` to make it work
+fn main() {
+    let x = 5;
+    assert_eq!("u32".to_string(), type_of(&x));
+
+    println!("Success!");
+}
+
+// Get the type of given variable, return a string representation of the type, e.g. "i8"
+fn type_of<T>(_: &T) -> String {
+    format!("{}", std::any::type_name::<T>())
+}
+```
+
+Fix (give `x` type `u32` as shown in the lesson; changing `"u32"` to `"i32"` in `assert_eq!` also works):
+
+```rust
+fn main() {
+    let x: u32 = 5;
+    assert_eq!("u32".to_string(), type_of(&x));
+
+    println!("Success!");
+}
+
+fn type_of<T>(_: &T) -> String {
+    format!("{}", std::any::type_name::<T>())
+}
+```
+
+- `std::any::type_name::<T>()` returns the name of a type as text (like `"i32"` or `"u32"`).
 
 ---
 
