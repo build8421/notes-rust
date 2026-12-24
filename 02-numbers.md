@@ -149,3 +149,53 @@ Exact `MIN` and `MAX` values for Rust's fixed-size integer types (also available
   0x0004   | 0000 0100  /
   0x0005   | 0000 0101
 ```
+
+---
+
+## Floating Point
+
+Numbers with decimals (`f32` and `f64`, both signed):
+
+- **`f32`** — 32 bits (single precision).
+- **`f64`** — 64 bits (double precision, and Rust's **default** float type).
+- **IEEE-754 standard** — Stored using the standard IEEE-754 floating-point format.
+
+---
+
+## Type Inference
+
+- **Rust guesses ("infers") types when you leave them out** — If you don't write `: Type`, the compiler picks the type from how the variable is used (or defaults to `i32` for integers).
+- **No mixing integer types directly** — Assigning an `i32` into a `u32` gives a type mismatch error.
+
+### Practice: Fix mismatched integer types
+
+Broken code (`x` is `i32` and `y` is `u32`, so `y = x;` fails):
+
+```rust
+// Remove something to make it work
+fn main() {
+    let x: i32 = 5;
+    let mut y: u32 = 5;
+
+    y = x; // ERROR: mismatched types (`u32` vs `i32`)
+
+    let z = 10; // Type of z ?
+
+    println!("Success!");
+}
+```
+
+Fix (remove `: u32` so Rust infers `y` as `i32`; `z` defaults to `i32`):
+
+```rust
+fn main() {
+    let x: i32 = 5;
+    let mut y = 5; // i32
+
+    y = x;
+
+    let z: i32 = 10; // Type of z is i32
+
+    println!("Success!");
+}
+```
