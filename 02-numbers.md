@@ -184,6 +184,77 @@ Numbers with decimals (`f32` and `f64`, both signed):
 - **`f64`** — 64 bits (double precision, and Rust's **default** float type).
 - **IEEE-754 standard** — Stored using the standard IEEE-754 floating-point format.
 
+### Practice: Check default float type
+
+Fill the blanks:
+
+```rust
+fn main() {
+    let x = 1_000.000_1; // ?
+    let y: f32 = 0.12;   // f32
+    let z = 0.01_f64;    // f64
+
+    assert_eq!(type_of(&x), "__".to_string());
+    println!("Success!");
+}
+
+fn type_of<T>(_: &T) -> String {
+    format!("{}", std::any::type_name::<T>())
+}
+```
+
+Fix (floats without a type default to `f64`):
+
+```rust
+fn main() {
+    let x: f64 = 1_000.000_1;
+    let y: f32 = 0.12;
+    let z: f64 = 0.01_f64;
+
+    assert_eq!(type_of(&x), "f64".to_string());
+    println!("Success!");
+}
+
+fn type_of<T>(_: &T) -> String {
+    format!("{}", std::any::type_name::<T>())
+}
+```
+
+### Practice: Float precision (`0.1 + 0.2 == 0.3`)
+
+- In `f64` (default), `0.1 + 0.2` equals `0.30000000000000004`—slightly off from `0.3` because binary floats can't store `0.1` and `0.2` exactly.
+- Using `f32` works here because its lower precision rounds both sides to the same `f32` value.
+
+Broken code (`assertion failed` in `f64`):
+
+```rust
+fn main() {
+    assert!(0.1+0.2==0.3); // ERROR: 0.1 + 0.2 is 0.30000000000000004 in f64
+
+    println!("Success!");
+}
+```
+
+Fix 1 (use `_f32` suffixes):
+
+```rust
+fn main() {
+    assert!(0.1_f32+0.2_f32==0.3_f32);
+
+    println!("Success!");
+}
+```
+
+Fix 2 (cast to `f32` with `as f32`):
+
+```rust
+fn main() {
+    assert!(0.1 as f32+0.2 as f32==0.3 as f32);
+
+    println!("Success!");
+}
+```
+
 ---
 
 ## Type Inference
