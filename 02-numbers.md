@@ -49,4 +49,103 @@ Positional number breakdown (starting from base 10 to see how base 2 works):
    = 40 + 2
 ```
 
-- **Base 2 (binary)** works the same way using powers of `2` (`2^0`, `2^1`, `2^2`, ...) and only digits `0` and `1`—which is how integers are stored in memory bits (like `8-bit` in `u8` / `i8`).
+- **Base 2 (binary)** uses powers of `2` (`2^0`, `2^1`, ..., `2^7`) and only digits `0` and `1` (this is how numbers live in memory bits):
+
+| Bit | `0` | `0` | `1` | `0` | `1` | `0` | `1` | `0` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Power | `2^7` | `2^6` | `2^5` | `2^4` | `2^3` | `2^2` | `2^1` | `2^0` |
+| Value | `128` | `64` | `32` | `16` | `8` | `4` | `2` | `1` |
+
+```text
+42 = (1 x 2^5) + (1 x 2^3) + (1 x 2^1)
+   = (1 x 32)  + (1 x 8)   + (1 x 2)
+   = 32 + 8 + 2
+```
+
+---
+
+## Range of Unsigned Integers
+
+- **Smallest value** = all bits are `0` → **`0`**
+- **Largest value** = all bits are `1` → **`2^n - 1`** (where `n` is the number of bits)
+
+| Type | Bits | Min (all `0`s) | Max (all `1`s) |
+| --- | --- | --- | --- |
+| `u8` | 8-bit | `0` (`00000000`) | `255` (`11111111`) |
+| `u16` | 16-bit | `0` (`00000000 00000000`) | `65,535` (`11111111 11111111`) |
+
+---
+
+## Signed Integers (Two's Complement)
+
+Rust stores negative integers using **two's complement**. To turn a positive number negative (like `42` → `-42`):
+
+1. **Start with the positive binary number** (`42`)
+2. **Flip every bit** (`0` → `1`, `1` → `0`)
+3. **Add `1`**
+
+```text
+  42:   0 0 1 0 1 0 1 0
+flip:   1 1 0 1 0 1 0 1
+ + 1: +               1
+-----------------------
+ -42:   1 1 0 1 0 1 1 0
+```
+
+- Because one bit handles the sign (`0` = positive/zero, `1` = negative), an `n`-bit signed integer goes from **`-2^(n-1)`** to **`2^(n-1) - 1`** (e.g., `i8` is `-128` to `127`).
+
+---
+
+## Integer Ranges
+
+Exact `MIN` and `MAX` values for Rust's fixed-size integer types (also available in code via `Type::MIN` and `Type::MAX`):
+
+### Signed (`i...`)
+
+| Type | Min | Max |
+| --- | --- | --- |
+| `i8` | `-128` | `127` |
+| `i16` | `-32768` | `32767` |
+| `i32` | `-2147483648` | `2147483647` |
+| `i64` | `-9223372036854775808` | `9223372036854775807` |
+| `i128` | `-170141183460469231731687303715884105728` | `170141183460469231731687303715884105727` |
+
+### Unsigned (`u...`)
+
+| Type | Min | Max |
+| --- | --- | --- |
+| `u8` | `0` | `255` |
+| `u16` | `0` | `65535` |
+| `u32` | `0` | `4294967295` |
+| `u64` | `0` | `18446744073709551615` |
+| `u128` | `0` | `340282366920938463463374607431768211455` |
+
+---
+
+## `usize` & `isize`
+
+- **Depends on your CPU architecture** — Size changes based on the machine your code runs on:
+  - **32-bit system**: `32-bit` (4 bytes)
+  - **64-bit system**: `64-bit` (8 bytes)
+- **Pointer-sized integer** — Matches the size of a memory address / one **word** on that platform (`isize` is signed, `usize` is unsigned).
+
+---
+
+## What is a Word?
+
+- **A CPU reads 1 word at a time from memory**, not 1 byte at a time (1 byte = 8 bits).
+- **32-bit CPU**: Reads **4 bytes** (`32 bits`) at a time.
+- **64-bit CPU**: Reads **8 bytes** (`64 bits`) at a time.
+- **`usize` always fits any pointer or offset** — Because it matches the platform's word size, it is guaranteed to be big enough to hold any memory address or offset in a data structure.
+
+```text
+32-bit CPU reads 4 bytes (1 word) in one go:
+
+  Address  | Data (1 byte)
+  ---------+--------------
+  0x0001   | 0000 0001  \
+  0x0002   | 0000 0010   | 1 word (4 bytes)
+  0x0003   | 0000 0011   | read at once
+  0x0004   | 0000 0100  /
+  0x0005   | 0000 0101
+```
