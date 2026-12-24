@@ -84,3 +84,37 @@ fn main() {
     println!("Success!");
 }
 ```
+
+### Practice: `let` is a statement, not an expression
+
+- **`(...)` vs. `{...}`**:
+  - **`(...)` (parentheses)** only wrap expressions (like `(1 + 2)` or a tuple)—they cannot hold statements like `let x = 3` or semicolons `;`.
+  - **`{...}` (curly braces)** create a block expression that can run statements inside (`let x = 3;`) and return the final expression (`x`).
+- `{ let x = 3; }` with `;` compiles, but returns `()` instead of `3`—you still need `x` (without `;`) at the end to return `3`.
+
+Broken code (`expected expression, found let statement`):
+
+```rust
+fn main() {
+    let v = (let x = 3); // ERROR: `let` is a statement, not an expression
+
+    assert!(v == 3);
+
+    println!("Success!");
+}
+```
+
+Fix (wrap in a `{ ... }` block and return `x` without a semicolon):
+
+```rust
+fn main() {
+    let v = {
+        let x = 3;
+        x
+    };
+
+    assert!(v == 3);
+
+    println!("Success!");
+}
+```
