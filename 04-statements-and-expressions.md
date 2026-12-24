@@ -34,3 +34,53 @@ fn main() {
     println!("z is {:?}", z); // 10
 }
 ```
+
+### Practice: Assignment in a block returns `()`
+
+- **Why `x += 2` returns `()` without `;`**: In Rust, assignments (`=`, `+=`, etc.) always return `()` on purpose—this prevents `if x = 5` bugs (using `=` instead of `==`) and chained assignments like `a = b = 5` (which clash with ownership).
+
+Broken code (`x += 2` still evaluates to `()`, so `v` is `()`, not `3`):
+
+```rust
+fn main() {
+    let v = {
+        let mut x = 1;
+        x += 2 // Evaluates to (), even without `;`
+    };
+
+    assert_eq!(v, 3); // ERROR: expected `()`, found integer
+
+    println!("Success!");
+}
+```
+
+Fix 1 (return `x` at the end of the block):
+
+```rust
+fn main() {
+    let v = {
+        let mut x = 1;
+        x += 2;
+        x
+    };
+
+    assert_eq!(v, 3);
+
+    println!("Success!");
+}
+```
+
+Fix 2 (check `()` since `v` is unit):
+
+```rust
+fn main() {
+    let v = {
+        let mut x = 1;
+        x += 2
+    };
+
+    assert_eq!(v, ());
+
+    println!("Success!");
+}
+```
