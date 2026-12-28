@@ -16,6 +16,47 @@ fn add(a: i32, b: i32) -> i32 {
 }
 ```
 
+### Practice: Function parameter types and return value
+
+- **Every parameter needs its own type** — In Rust you must write `x: i32, y: i32`; writing `x, y: i32` leaves `x` without a type.
+- **No `-> Type` defaults to `()`** — Leaving out `-> i32` makes Rust expect `()`, which triggers `expected (), found i32` on `x + y`.
+
+Broken code (`x` has no type, `-> i32` is missing, and `x + y;` ends with `;`):
+
+```rust
+fn main() {
+    // Don't modify the following two lines!
+    let (x, y) = (1, 2);
+    let s = sum(x, y);
+
+    assert_eq!(s, 3);
+
+    println!("Success!");
+}
+
+fn sum(x, y: i32) { // ERROR: `x` needs `: i32`, and `-> i32` is missing
+    x + y;          // ERROR: `;` suppresses the return value (returns `()`)
+}
+```
+
+Fix (give `x` its type, add `-> i32`, and remove `;` from `x + y`):
+
+```rust
+fn main() {
+    // Don't modify the following two lines!
+    let (x, y) = (1, 2);
+    let s = sum(x, y);
+
+    assert_eq!(s, 3);
+
+    println!("Success!");
+}
+
+fn sum(x: i32, y: i32) -> i32 {
+    x + y
+}
+```
+
 ---
 
 ## Diverging Functions
