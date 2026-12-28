@@ -91,6 +91,7 @@ fn print() {
 
 - **Never return to the caller** — A normal function finishes and goes back to where it was called (returning a value like `-> i32` or `()`). A diverging function never returns at all.
 - **Return type is `-> !` (the never type)** — `!` after `->` means "this function never finishes normally," so no value is ever returned.
+- **Usable where any type is expected** — Because diverging functions never return, they can be used in places where a value of any type (like `Option<i32>`) is expected.
 - **Common examples**:
   - **Panic**: crashing with `panic!("...")`
   - **Looping forever**: an infinite `loop { ... }` with no `break`
@@ -142,5 +143,63 @@ fn main() {
 fn never_return() -> ! {
     // Implement this function, don't modify the fn signatures
     std::process::exit(0);
+}
+```
+
+### Practice: Use a diverging function for any expected type (`never_return_fn`)
+
+Broken code (empty body returns `()`, not `!`):
+
+```rust
+fn main() {
+    println!("Success!");
+}
+
+fn get_option(tp: u8) -> Option<i32> {
+    match tp {
+        1 => {
+            // TODO
+        }
+        _ => {
+            // TODO
+        }
+    };
+
+    // Rather than returning a None, we use a diverging function instead
+    never_return_fn()
+}
+
+// IMPLEMENT this function in THREE ways
+fn never_return_fn() -> ! { // ERROR: expected `!`, found `()`
+
+}
+```
+
+Fix (diverge using any of these three ways inside `never_return_fn`):
+
+```rust
+fn main() {
+    println!("Success!");
+}
+
+fn get_option(tp: u8) -> Option<i32> {
+    match tp {
+        1 => {
+            // TODO
+        }
+        _ => {
+            // TODO
+        }
+    };
+
+    // Rather than returning a None, we use a diverging function instead
+    never_return_fn()
+}
+
+// IMPLEMENT this function in THREE ways
+fn never_return_fn() -> ! {
+    std::process::exit(0); // 1. Exit immediately
+    // unimplemented!()    // 2. Panic: not implemented
+    // todo!()             // 3. Panic: TODO
 }
 ```

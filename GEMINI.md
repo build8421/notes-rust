@@ -12,6 +12,6 @@ This directory is an Obsidian vault for taking structured Rust tutorial notes fr
   - Preserve the exact core points from any pasted slide clearly as concise bullet points (avoid checklists or duplicate summaries).
   - Add brief, accurate Rust explanations or concise code examples to make the note useful for study and review, without bloating it or inventing unverified claims about the course/speaker.
 - **Practice exercises**:
-  - Format code exercises as `### Practice: <topic>` with `Broken code:` or `Fill the blanks:` followed by `Fix (<short reason>):` using the exact solution shown in the lesson.
+  - Format code exercises as `### Practice: <topic>` with `Broken code (<short reason>):` or `Fill the blanks:` followed by `Fix (<short reason>):` using the exact solution shown in the lesson—skip extra bullet explanations inside practice blocks (save those for `##` concept subsections).
   - Merge multiple step-by-step screenshots of the same exercise into one `### Practice:` block, and check for duplicate screenshots before adding anything.
   - Append new exercises to the active section without rewriting earlier exercises unless asked.
