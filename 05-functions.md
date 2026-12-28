@@ -57,6 +57,34 @@ fn sum(x: i32, y: i32) -> i32 {
 }
 ```
 
+### Practice: Fix mismatched return type (`i32` vs `()`)
+
+Broken code (`print` promises `-> i32`, but `println!("Success!");` ends with `;` so it returns `()`):
+
+```rust
+fn main() {
+    print();
+}
+
+// Replace i32 with another type
+fn print() -> i32 { // ERROR: expected `i32`, found `()`
+    println!("Success!");
+}
+```
+
+Fix (remove `-> i32` so `print()` defaults to returning `()`; `-> ()` also works):
+
+```rust
+fn main() {
+    print();
+}
+
+// Replace i32 with another type
+fn print() {
+    println!("Success!");
+}
+```
+
 ---
 
 ## Diverging Functions
@@ -78,6 +106,41 @@ fn run_forever() -> ! {
 }
 
 fn quit() -> ! {
+    std::process::exit(0);
+}
+```
+
+### Practice: Diverging function (`never_return`)
+
+Broken code (empty body returns `()`, not `!`; code after `never_return()` triggers an unreachable warning):
+
+```rust
+// Solve it in two ways
+// DON'T let `println!` work
+fn main() {
+    never_return();
+
+    println!("Failed!"); // Warning: unreachable statement
+}
+
+fn never_return() -> ! { // ERROR: expected `!`, found `()`
+    // Implement this function, don't modify the fn signatures
+}
+```
+
+Fix (exit the process immediately with `std::process::exit(0)` so `println!` never runs):
+
+```rust
+// Solve it in two ways
+// DON'T let `println!` work
+fn main() {
+    never_return();
+
+    println!("Failed!");
+}
+
+fn never_return() -> ! {
+    // Implement this function, don't modify the fn signatures
     std::process::exit(0);
 }
 ```
