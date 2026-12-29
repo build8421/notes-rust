@@ -213,6 +213,14 @@ fn main() {
 - **Dynamically sized data is moved, not copied** — For heap-backed types like `String`, copying the whole heap data automatically would be too expensive, so Rust moves ownership instead.
 - **Only the stack data is copied during a move** — On `let s2 = s1;`, `s1`'s stack fields (`ptr`, `len`, `capacity`) are copied into `s2`, **not** the text on the heap.
 - **Why `s1` becomes unusable** — If both `s1` and `s2` stayed valid and pointed to the same heap location, it would break the **one owner at a time** rule (and risk freeing the same heap memory twice / dangling pointers). So Rust invalidates `s1` as soon as `s2` takes ownership.
+- **How `s1` "disappears" internally (compile time vs. runtime)**:
+  - **At compile time (compiler checklist):**
+    1. `let s1 = String::from("hello");` → Compiler marks `s1` as **alive** (owns `"hello"`).
+    2. `let s2 = s1;` → Compiler marks `s1` as **moved / uninitialized**, and marks `s2` as **alive** (owns `"hello"`). (`drop()` is **not** called on `s1` — otherwise `"hello"` would be freed right away.)
+    3. Because `s1` is now marked **moved**:
+       - **Reads blocked:** If any line after that touches `s1`, the compiler stops with an error and refuses to build.
+       - **Cleanup skipped:** When `}` (end of scope) is reached, the compiler only generates `drop()` for `s2` — not for `s1` — so `"hello"` is freed once.
+  - **At runtime:** Nothing wipes `s1`'s old stack bytes in RAM — they are simply ignored as dead bytes (or in optimized builds, the compiler reuses the same slot/registers as `s2` with zero copy), while `"hello"` stays untouched on the heap.
 
 ```text
 let s1 = String::from("hello");
