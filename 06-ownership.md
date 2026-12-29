@@ -204,3 +204,87 @@ fn main() {
     println!("{s2} (len = {}, capacity = {})", s2.len(), s2.capacity());
 }
 ```
+
+---
+
+## Copy vs. Move
+
+- **Scalar values with fixed sizes get copied on the stack** — Types with a fixed size (like `i32`, `f64`, `bool`, `char`) are copied automatically when assigned, which is cheap. Both variables stay usable.
+- **Dynamically sized data is moved, not copied** — For heap-backed types like `String`, copying the whole heap data automatically would be too expensive, so Rust moves ownership instead.
+- **Only the stack data is copied during a move** — On `let s2 = s1;`, `s1`'s stack fields (`ptr`, `len`, `capacity`) are copied into `s2`, **not** the text on the heap.
+- **Why `s1` becomes unusable** — If both `s1` and `s2` stayed valid and pointed to the same heap location, it would break the **one owner at a time** rule (and risk freeing the same heap memory twice / dangling pointers). So Rust invalidates `s1` as soon as `s2` takes ownership.
+
+```text
+let s1 = String::from("hello");
+let s2 = s1; // `s1` moves into `s2` and can no longer be used
+
+Stack                                      Heap
+s1 (moved — invalid)
++----------+-------+
+| ptr      |   X   |  (used to point to 0, now invalid)
+| len      |   5   |
+| capacity |   5   |                       +-------+-------+
++----------+-------+                       | index | value |
+                                           +-------+-------+
+s2 (active owner)                    +---->|   0   |   h   |
++----------+-------+                 |     |   1   |   e   |
+| ptr      |   o---|-----------------+     |   2   |   l   |
+| len      |   5   |                       |   3   |   l   |
+| capacity |   5   |                       |   4   |   o   |
++----------+-------+                       +-------+-------+
+```
+
+```rust
+fn main() {
+    // Copy (fixed size on the stack): both `x` and `y` work
+    let x = 5;
+    let y = x;
+    println!("x = {x}, y = {y}");
+
+    // Move (heap data): ownership moves from `s1` to `s2`
+    let s1 = String::from("hello");
+    let s2 = s1;
+    // println!("{s1}"); // ERROR: borrow of moved value: `s1`
+    println!("s2 = {s2}");
+}
+```
+
+---
+
+## Deep Copy
+
+- **Use `.clone()` when you truly want a full copy** — Calling `s1.clone()` makes a **deep copy**: it copies the stack fields *and* duplicates the data in heap memory.
+- **Both variables point to separate heap memory** — `s1` and `s2` each own their own heap buffer, so both `s1` and `s2` remain valid and independent.
+- **Deep copying is expensive** — It must allocate a new block on the heap and copy every byte of data over, so Rust makes you ask for it explicitly with `.clone()`.
+
+```text
+let s1 = String::from("hello");
+let s2 = s1.clone();
+
+Stack (`s1`)                  Heap (address A)
++----------+-------+          +-------+-------+
+| ptr      |   o---|--------->|   0   |   h   |
+| len      |   5   |          |   1   |   e   |
+| capacity |   5   |          |   2   |   l   |
++----------+-------+          |   3   |   l   |
+                              |   4   |   o   |
+                              +-------+-------+
+
+Stack (`s2`)                  Heap (address B — separate copy)
++----------+-------+          +-------+-------+
+| ptr      |   o---|--------->|   0   |   h   |
+| len      |   5   |          |   1   |   e   |
+| capacity |   5   |          |   2   |   l   |
++----------+-------+          |   3   |   l   |
+                              |   4   |   o   |
+                              +-------+-------+
+```
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    let s2 = s1.clone();
+
+    println!("s1 = {}, s2 = {}", s1, s2); // Both are valid
+}
+```
