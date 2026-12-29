@@ -35,3 +35,56 @@ fn main() {
     }                                 // Rule 3: `s2` goes out of scope -> value is dropped
 }
 ```
+
+---
+
+## Scope
+
+- **Range where an item is valid** — Scope is the part of a program where a variable or item exists and can be used.
+- **Global scope**:
+  - Accessible throughout the entire program (e.g., `const` or `static` declared at the top level outside any function).
+- **Local scope**:
+  - Accessible only within a particular function or `{ ... }` block of code.
+  - Not accessible outside that function or block (once the block ends, local variables go out of scope and are dropped).
+
+```rust
+const MAX_POINTS: u32 = 100; // Global scope: usable anywhere
+
+fn main() {
+    let outer = 10;          // Local to `main`
+
+    {
+        let inner = 5;       // Local to this `{ ... }` block
+        println!("{MAX_POINTS}, {outer}, {inner}");
+    }                        // `inner` goes out of scope here
+
+    // println!("{inner}");  // ERROR: `inner` is not accessible outside its block
+}
+```
+
+```rust
+{                      // s is not valid here, it's not yet declared
+    let s = "hello";   // s is valid from this point forward
+
+    // do stuff with s
+}                      // this scope is now over, and s is no longer valid
+```
+
+- **Validity window & general rule**:
+  - When a variable (`s`) comes into scope, it is valid and remains valid until it goes out of scope.
+  - **General rule**: Scope ends where the block of code ends (curly brackets `{ ... }`).
+
+---
+
+## Memory
+
+- **Stores data and instructions** — Computer component that holds data and instructions for the processor (CPU) to execute.
+- **Random Access Memory (RAM) is volatile** — When power is turned off, all contents stored in RAM are lost.
+- **Two runtime regions in RAM** — Programs use two memory regions while running: **Stack memory** and **Heap memory**.
+
+```rust
+fn main() {
+    let n = 5;                    // Fixed size -> stored on the stack
+    let s = String::from("rust"); // Growable text -> stored on the heap
+}
+```
