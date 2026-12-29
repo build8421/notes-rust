@@ -139,3 +139,28 @@ Stack while inside `add_numbers()`:
 | main():        x, y, z | <-- popped when `main()` ends
 +------------------------+
 ```
+
+---
+
+## Heap Memory
+
+- **No known, fixed size** — Data of no known, fixed size belongs on the heap (like `String` or `Vec`).
+- **Allocation returns a pointer** — Allocating data on the heap returns a pointer (an address to the location where the data was allocated), which gets stored on the stack.
+- **Allocating on the heap is slower** — Slower than pushing to the stack because the allocator must find a free spot large enough to hold the data.
+- **Accessing heap data is also slower** — On the stack, the value sits right in front of you. On the heap, you have to follow a memory address (pointer) first to reach the data:
+  - **Stack (`let x = 5;`)**: The number `5` sits directly on the stack — read it right away (**no pointer to follow**).
+  - **Normal heap value (`let s = String::from("hello");`)**: The stack only holds the address of `"hello"` (**1 pointer**). Follow that one address and you land straight on `"hello"`.
+  - **Nested heap value (`Vec<String>`)**: A list of strings needs **2 pointers** — the first address leads to the list on the heap, and each `String` inside that list holds its own address pointing to its text on the heap.
+
+```rust
+fn main() {
+    // 1 pointer: `s` on stack -> `"hello, world!"` on heap
+    let mut s = String::from("hello");
+    s.push_str(", world!");
+    println!("{s}");
+
+    // 2 pointers: `v` on stack -> Vec list on heap -> each String -> its text on heap
+    let v = vec![String::from("hi"), String::from("rust")];
+    println!("{}", v[0]);
+}
+```
