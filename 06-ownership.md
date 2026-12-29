@@ -147,6 +147,7 @@ Stack while inside `add_numbers()`:
 - **No known, fixed size** — Data of no known, fixed size belongs on the heap (like `String` or `Vec`).
 - **Allocation returns a pointer** — Allocating data on the heap returns a pointer (an address to the location where the data was allocated), which gets stored on the stack.
 - **Allocating on the heap is slower** — Slower than pushing to the stack because the allocator must find a free spot large enough to hold the data.
+- **Scattered blocks of different sizes** — Unlike the stack's neat top-to-bottom order, heap items sit in different-sized blocks scattered across separate memory addresses (like `0x0014`, `0x00FE`, `0x0125`).
 - **Accessing heap data is also slower** — On the stack, the value sits right in front of you. On the heap, you have to follow a memory address (pointer) first to reach the data:
   - **Stack (`let x = 5;`)**: The number `5` sits directly on the stack — read it right away (**no pointer to follow**).
   - **Normal heap value (`let s = String::from("hello");`)**: The stack only holds the address of `"hello"` (**1 pointer**). Follow that one address and you land straight on `"hello"`.
@@ -162,5 +163,44 @@ fn main() {
     // 2 pointers: `v` on stack -> Vec list on heap -> each String -> its text on heap
     let v = vec![String::from("hi"), String::from("rust")];
     println!("{}", v[0]);
+}
+```
+
+---
+
+## The String Type
+
+- **All types covered so far were fixed size** — Types like integers, floats, `bool`, and `char` have a fixed size known at compile time and live on the stack (while string literals like `"hello"` are hardcoded and cannot change).
+- **`String` is mutable** — Unlike a string literal (`&str`), a `String` can be changed in place (when marked `mut`).
+- **`String` size can change at runtime** — Its text can grow or shrink while the program runs, so its size is not fixed at compile time.
+- **`String` is stored on the stack with a pointer to the heap** — On the stack, a `String` holds three `usize` fields (`ptr`, `len`, `capacity`), taking **24 bytes** (`3 * 8 bytes` on a 64-bit system):
+  - **`ptr`**: Pointer to data stored on the heap.
+  - **`len`**: Data size in bytes (how much memory the text currently uses).
+  - **`capacity`**: Total amount of memory received from the allocator (in bytes).
+- **Value of `String` is stored on the heap** — The actual text bytes live on the heap so they can grow or shrink as needed.
+
+```text
+let s1 = String::from("hello");
+
+Stack (`s1`: 24 bytes = 3 * 8 bytes)            Heap
++----------+-------+                            +-------+-------+
+| name     | value |                            | index | value |
++----------+-------+                            +-------+-------+
+| ptr      |   o---|--------------------------->|   0   |   h   |
+| len      |   5   |                            |   1   |   e   |
+| capacity |   5   |                            |   2   |   l   |
++----------+-------+                            |   3   |   l   |
+                                                |   4   |   o   |
+                                                +-------+-------+
+```
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    println!("len = {}, capacity = {}", s1.len(), s1.capacity()); // 5, 5
+
+    let mut s2 = String::from("hello");
+    s2.push_str(", world!"); // Size changes at runtime
+    println!("{s2} (len = {}, capacity = {})", s2.len(), s2.capacity());
 }
 ```
