@@ -96,7 +96,7 @@ fn main() {
 - **Last in, first out (LIFO)** — Like a stack of plates: you push new data onto the top and pop the top item off first.
 - **Known, fixed size required** — All data stored on the stack must have a known, fixed size at compile time (like integers, floats, `char`, `bool`, etc.).
 - **Faster than the heap** — Pushing to the stack is faster than allocating on the heap because the location for new data is always at the top of the stack.
-- **Unknown-size types keep a pointer on the stack** — Types with an unknown size are allocated on the heap, and a pointer to the value is pushed to the stack because a pointer has a fixed size (`usize`).
+- **Unknown-size types keep a pointer on the stack** — Types of unknown size will get allocated to the heap and a pointer to the value is pushed to the stack, because a pointer is fixed size (`usize`).
 
 ```rust
 fn main() {
@@ -113,4 +113,29 @@ Stack (LIFO — top grows/shrinks)     Heap
 | ok: bool = true               |
 | x: i32   = 5                  |
 +-------------------------------+
+```
+
+- **Function call frames on the stack** — Calling a function pushes its parameters and local variables onto the top of the stack; when it returns, that frame is popped off (LIFO).
+
+```rust
+fn main() {
+    let x = 42;
+    let y = 10;
+    let z = add_numbers(x, y);
+
+    println!("The result is {}", z);
+}
+
+fn add_numbers(a: i32, b: i32) -> i32 {
+    let c = a + b;
+    c
+}
+```
+
+```text
+Stack while inside `add_numbers()`:
+| add_numbers(): a, b, c | <-- pushed when called; popped on return
+|------------------------|
+| main():        x, y, z | <-- popped when `main()` ends
++------------------------+
 ```
